@@ -1,6 +1,6 @@
 # jinx2plus-agent-skills
 
-Portable personal `SKILL.md` collection for Codex and Gajae Code.
+Portable personal `SKILL.md` collection for Codex, Chatgpt, Gemini, Github Copilot on T3code.
 
 ## Included skills
 
