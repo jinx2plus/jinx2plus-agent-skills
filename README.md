@@ -13,8 +13,21 @@ Portable personal `SKILL.md` collection for Codex, Chatgpt, Gemini, Github Copil
 | `pdf` | PDF creation, inspection, and visual QA |
 | `graphify` | Codebase graph analysis and repository navigation |
 | [`gajae-model-profiles`](skills/gajae-model-profiles/README.md) | Gajae Code 역할별 사용자 지정 모델 프로필 및 라우팅 설정 |
+| `ksafer-manual` | KSAFER 운영매뉴얼 MD·HWPX 검토, 수정, 서식 보존 검증을 한 번에 처리 |
+| `ksafer_heatmap` | 국도 위험구간 Excel을 라인 GeoPackage와 청별 순위 지도 JPG로 변환 |
+| `tta-hwpx-format` | TTA 성능평가 HWPX 매뉴얼 서식 개선과 실행 명령 표 구성 |
+| `fact-check-verify` | 문서의 경로, 포트, 버전, 해시 같은 사실을 원천과 대조하는 읽기 전용 검증 |
+| `ai-handoff-protocol` | 긴 작업을 다른 AI 세션이나 사람에게 넘기고 이어받는 HANDOFF 기록 |
+| `t3-orchestration` | T3 Code에서 여러 공급자 모델을 병렬로 위임하고 교차 검토 |
+| `token-budget` | 큰 로그, 검색 결과, 긴 인수인계에서 모델 입력을 줄이는 방법 |
+| `humanize-korean` | 의미와 사실을 보존하는 한국어 교정·교열·윤문 (작업표 스크립트 포함) |
+| `humanize-scan` | 한국어 글의 AI 문체 신호를 실측 상위 6개 항목으로 빠르게 점검 |
 
 `patina` is intentionally not vendored. It is a standalone project with its own CLI, scripts, and large research artifacts; install it separately from its maintained upstream source, then keep its installation under the same host skill directory.
+
+Some skills refer to other skills that are not vendored here. Install them from their own sources if you need those steps: `caveman` (used by `token-budget` and `t3-orchestration`), `prism` (logic review in `ksafer-manual`), and `omo:remove-ai-slops`. If one is not installed, the agent should skip that step and say so.
+
+`humanize-korean` includes rules adapted from [im-ai-copyeditor](https://github.com/Turtle-Hwan/im-ai-copyeditor) (MIT). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Gajae Code 모델 프로필
 

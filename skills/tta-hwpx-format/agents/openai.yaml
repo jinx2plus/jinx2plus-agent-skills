@@ -1,0 +1,4 @@
+interface:
+  display_name: "TTA HWPX 매뉴얼 서식 개선"
+  short_description: "명령어 표 구분과 모든 셀 세로 가운데 정렬을 적용하는 매뉴얼 편집"
+  default_prompt: "$tta-hwpx-format을 사용해 지정한 TTA 매뉴얼을 새 HWPX로 편집하고, 코드 표 구분과 모든 셀의 세로 가운데 정렬을 검증해줘."
