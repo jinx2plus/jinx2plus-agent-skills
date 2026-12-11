@@ -1,0 +1,4 @@
+interface:
+  display_name: "T3 Orchestration"
+  short_description: "T3 다중 공급자 모델 병렬 위임과 독립 검토"
+  default_prompt: "Use $t3-orchestration to coordinate connected T3 providers with clear ownership, parallel tasks, and evidence-based integration."

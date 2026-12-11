@@ -1,0 +1,4 @@
+interface:
+  display_name: "KSAFER 운영매뉴얼"
+  short_description: "운영 논리, 한국어 문장, HWPX 서식을 한 번에 검토·수정·검증"
+  default_prompt: "Use $ksafer-manual to review and revise this KSAFER operator manual while preserving the existing HWPX layout."

@@ -1,15 +1,11 @@
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('codex', 'gajae')]
+    [ValidateSet('codex')]
     [string]$Agent,
     [switch]$Force
 )
 
-$destination = if ($Agent -eq 'codex') {
-    Join-Path $HOME '.codex\skills'
-} else {
-    Join-Path $HOME '.gjc\agent\skills'
-}
+$destination = Join-Path $HOME '.codex\skills'
 $root = $PSScriptRoot
 
 New-Item -ItemType Directory -Path $destination -Force | Out-Null
