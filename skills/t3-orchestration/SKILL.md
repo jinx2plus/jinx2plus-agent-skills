@@ -1,6 +1,6 @@
 ---
 name: t3-orchestration
-description: Coordinate parallel multi-provider agents inside T3 Code using delegate_task. Use for T3 orchestration, cross-model implementation and review, or requests to run Claude, Codex, Gemini or other connected providers together. 한국어 요청인 T3 병렬 위임, 다중 모델 협업, 여러 회사 모델 교차 검토에도 사용한다. Not for explicitly requested Orca orchestration or ordinary single-agent work.
+description: Coordinate parallel multi-provider agents inside T3 Code using delegate_task. Use for T3 orchestration, cross-model implementation and review, or requests to run Claude, Codex, Gemini or other connected providers together. 한국어 요청인 T3 병렬 위임, 다중 모델 협업, 여러 회사 모델 교차 검토에도 사용한다. Not for ordinary single-agent work.
 ---
 
 # T3 Orchestration
@@ -63,5 +63,3 @@ The final handoff states what changed or was found, which provider/model did eac
 - `$t3-orchestration Codex가 구현하고 Claude가 완성된 diff를 독립 검토해. 수정은 Codex만 해.`
 - `$t3-orchestration Claude와 Gemini가 이 설계를 서로의 답을 보지 않고 검토하고, 근거가 충돌하는 부분을 정리해.`
 - `$t3-orchestration 두 공급자에게 서로 다른 모듈을 맡겨 병렬 구현해. 파일 소유권과 공통 인터페이스부터 정해.`
-
-This adapts Orca orchestration's self-contained assignments, ownership, wake-driven completion, and evidence handoff to T3's live tool contracts. Orca dispatch IDs, inbox/check commands, worker reopening, and CLI flags do not apply here.
