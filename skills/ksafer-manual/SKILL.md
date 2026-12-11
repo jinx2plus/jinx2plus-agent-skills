@@ -16,7 +16,7 @@ KSAFER 운영매뉴얼의 Markdown과 HWPX를 검토하거나 함께 수정할 �
 
 ## 보조 스킬 (필요할 때만 읽기)
 
-스킬 경로는 이 파일과 같은 상위 스킬 폴더(예: `~/.agents/skills/`, `~/.codex/skills/`, `~/.gjc/agent/skills/`) 기준이다. 없으면 `$CODEX_HOME/skills` 또는 `~/.codex/skills`를 찾는다.
+스킬 경로는 이 파일과 같은 상위 스킬 폴더(예: `~/.agents/skills/`, `~/.codex/skills/`) 기준이다. 없으면 `$CODEX_HOME/skills` 또는 `~/.codex/skills`를 찾는다.
 
 - **HWPX 파싱·서식 보존 patch:** `kordoc/SKILL.md`
 - **논리 검토:** `prism/SKILL.md`의 독립 관점 방식. 실행 계약, 절차의 선후관계와 실패·재개, 독자 이해를 서로 다른 관점으로 검토하고 충돌은 근거로 해소한다. 검토 결과를 사실 확인의 대체물로 쓰지 않는다.
