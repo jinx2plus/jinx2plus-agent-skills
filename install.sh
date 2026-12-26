@@ -6,13 +6,12 @@ force=${2:-}
 
 case "$agent" in
   codex) destination="${HOME}/.codex/skills" ;;
-  gajae) destination="${HOME}/.gjc/agent/skills" ;;
-  *) echo "usage: ./install.sh <codex|gajae> [--force]" >&2; exit 2 ;;
+  *) echo "usage: ./install.sh <codex> [--force]" >&2; exit 2 ;;
 esac
 
 case "$force" in
   ""|--force) ;;
-  *) echo "usage: ./install.sh <codex|gajae> [--force]" >&2; exit 2 ;;
+  *) echo "usage: ./install.sh <codex> [--force]" >&2; exit 2 ;;
 esac
 
 root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)

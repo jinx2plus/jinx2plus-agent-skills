@@ -41,6 +41,8 @@ If the task is broad, inspect:
 - `drjm_*`
 - `Step*` or `STEP*`
 
+Read [references/repo-map.md](references/repo-map.md) only when you need the module map or typical commands.
+
 ### 2. Check spatial invariants before editing
 
 Before modifying logic, verify:
