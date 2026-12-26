@@ -31,3 +31,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## caveman
+
+`skills/caveman/SKILL.md` is an unmodified copy from caveman.
+
+- Source: https://github.com/JuliusBrussee/caveman
+- Revision checked: 95227c7c981aa64e97c2398cb3d704e2612fe4b7 (2026-12-26)
+- Copyright 2026 Julius Brussee
+- License: Apache-2.0, full text in [skills/caveman/LICENSE](skills/caveman/LICENSE)

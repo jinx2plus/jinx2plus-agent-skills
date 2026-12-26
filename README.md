@@ -5,12 +5,12 @@
 <a id="korean"></a>
 ## 프로젝트 소개
 
-코딩 에이전트에서 재사용할 수 있는 개인 `SKILL.md` 모음입니다. 공간데이터 처리, HWP/HWPX 및 PDF 작업, 코드 그래프 탐색, Gajae Code 모델 프로필을 포함합니다.
+코딩 에이전트에서 재사용할 수 있는 개인 `SKILL.md` 모음입니다. 주로 T3 Code에서 사용하며, 여러 공급자 모델의 병렬 위임, 공간데이터 처리, HWP/HWPX 및 PDF 작업, 코드 그래프 탐색을 포함합니다.
 
 <a id="english"></a>
 ## Project Overview
 
-A personal collection of reusable `SKILL.md` files for coding agents. It covers geospatial data processing, HWP/HWPX and PDF workflows, code graph navigation, and Gajae Code model profiles.
+A personal collection of reusable `SKILL.md` files for coding agents. They are used mainly in T3 Code and cover multi-provider delegation, geospatial data processing, HWP/HWPX and PDF workflows, and code graph navigation.
 
 ---
 
@@ -33,14 +33,15 @@ Portable personal `SKILL.md` collection for Codex, Chatgpt, Gemini, Github Copil
 | `ai-handoff-protocol` | 긴 작업을 다른 AI 세션이나 사람에게 넘기고 이어받는 HANDOFF 기록 |
 | `t3-orchestration` | T3 Code에서 여러 공급자 모델을 병렬로 위임하고 교차 검토 |
 | `token-budget` | 큰 로그, 검색 결과, 긴 인수인계에서 모델 입력을 줄이는 방법 |
+| `caveman` | 사실은 그대로 두고 답변을 짧게 쓰는 응답 방식. `t3-orchestration`과 `token-budget`이 기본으로 사용 |
 | `humanize-korean` | 의미와 사실을 보존하는 한국어 교정·교열·윤문 (작업표 스크립트 포함) |
 | `humanize-scan` | 한국어 글의 AI 문체 신호를 실측 상위 6개 항목으로 빠르게 점검 |
 
 `patina` is intentionally not vendored. It is a standalone project with its own CLI, scripts, and large research artifacts; install it separately from its maintained upstream source, then keep its installation under the same host skill directory.
 
-Some skills refer to other skills that are not vendored here. Install them from their own sources if you need those steps: `caveman` (used by `token-budget` and `t3-orchestration`), `prism` (logic review in `ksafer-manual`), and `omo:remove-ai-slops`. If one is not installed, the agent should skip that step and say so.
+Some skills refer to other skills that are not vendored here. Install them from their own sources if you need those steps: `prism` (logic review in `ksafer-manual`) and `omo:remove-ai-slops`. If one is not installed, the agent should skip that step and say so.
 
-`humanize-korean` includes rules adapted from [im-ai-copyeditor](https://github.com/Turtle-Hwan/im-ai-copyeditor) (MIT). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+`humanize-korean` includes rules adapted from [im-ai-copyeditor](https://github.com/Turtle-Hwan/im-ai-copyeditor) (MIT). `caveman` is an unmodified copy of the `SKILL.md` from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (Apache-2.0); its `ultracave` and `megacave` sibling skills are not included. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Install
 
