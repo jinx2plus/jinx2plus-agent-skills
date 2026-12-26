@@ -27,7 +27,11 @@ STRUCTURE_RE = re.compile(
     )""",
     re.VERBOSE,
 )
-FENCE_RE = re.compile(r"^\s*(```|~~~)")
+FENCE_OPEN_RE = re.compile(r"^\s*(`{3,}(?=[^`]*$)|~{3,})")
+FENCE_CLOSE_RE = re.compile(r"^\s*(`{3,}|~{3,})\s*$")
+# 작업표에서 문장 안의 줄바꿈을 나타낸다. reassemble.py가 원래 공백으로 되돌린다.
+BREAK_MARK = "⏎"
+BREAK_RE = re.compile(rf"\s*(?:\n|{BREAK_MARK})\s*")
 SENT_END_RE = re.compile(r'([.?!…。]+["\'”’」』)\]]*)(\s+|$)')
 ABBREV_RUN_RE = re.compile(r"(?:[A-Za-z]{1,2}\.){2,}$")
 ABBREV_WORD_RE = re.compile(
@@ -52,7 +56,11 @@ def _split_lines(prefix: str, core: str, trail: str) -> list[tuple[str, str, str
             content, suffix = piece, ""
         if index == len(pieces) - 1:
             suffix += trail
-        result.append((prefix if index == 0 else "", content, suffix))
+        # 줄 앞뒤 공백은 작업표에서 사라지므로 core 밖에 보관한다.
+        body = content.strip()
+        start = content.index(body)
+        lead = (prefix if index == 0 else "") + content[:start]
+        result.append((lead, body, content[start + len(body) :] + suffix))
     return result
 
 
@@ -96,7 +104,7 @@ def segment(text: str) -> list[dict[str, object]]:
     """문서를 prose와 structure 세그먼트로 나눈다."""
     segments: list[dict[str, object]] = []
     index = 0
-    in_fence = False
+    open_fence = ""
     prose_buffer: list[str] = []
 
     def flush_prose() -> None:
@@ -118,10 +126,10 @@ def segment(text: str) -> list[dict[str, object]]:
             )
 
     for line in text.splitlines(keepends=True):
-        is_fence = bool(FENCE_RE.match(line))
+        fence = (FENCE_CLOSE_RE if open_fence else FENCE_OPEN_RE).match(line)
         is_structure = (
-            in_fence
-            or is_fence
+            bool(open_fence)
+            or bool(fence)
             or line.strip() == ""
             or bool(STRUCTURE_RE.match(line))
         )
@@ -129,8 +137,10 @@ def segment(text: str) -> list[dict[str, object]]:
             flush_prose()
             index += 1
             segments.append({"idx": index, "kind": "structure", "raw": line})
-            if is_fence:
-                in_fence = not in_fence
+            if fence and not open_fence:
+                open_fence = fence.group(1)
+            elif fence and fence.group(1).startswith(open_fence):
+                open_fence = ""
         else:
             prose_buffer.append(line)
     flush_prose()
@@ -156,6 +166,7 @@ def build_worksheet(segments: list[dict[str, object]]) -> str:
         "> 각 문장의 **윤문:**에 결과를, **규칙:**에 적용한 규칙 ID를 적습니다.",
         "> 고칠 게 없으면 원문을 그대로 옮기고 규칙에 `변경없음`을 적습니다.",
         "> 문장을 합치거나 나누거나 순서를 바꾸지 말고 structure 구간은 수정하지 않습니다.",
+        f"> `{BREAK_MARK}`는 문장 안의 줄바꿈입니다. 개수와 순서를 그대로 유지합니다.",
         "> 수치·고유명사·직접 인용·영어 약어·법령·코드·링크 대상을 보존합니다.",
         "",
         "---",
@@ -168,7 +179,7 @@ def build_worksheet(segments: list[dict[str, object]]) -> str:
             lines.append("")
             continue
         lines.append(f"<!-- SEG {item['idx']} prose -->")
-        shown_core = re.sub(r"\s*\n\s*", " ", str(item["core"]))
+        shown_core = BREAK_RE.sub(BREAK_MARK, str(item["core"]))
         lines.append(f"원문: {shown_core}")
         lines.append("윤문: ")
         lines.append("규칙: ")

@@ -13,6 +13,8 @@ import os
 import re
 import sys
 
+from segment import BREAK_MARK, BREAK_RE
+
 
 SEG_HEADER_RE = re.compile(r"<!--\s*SEG\s+(\d+)\s+(prose|structure)")
 
@@ -61,6 +63,17 @@ def parse_worksheet(text: str) -> dict[int, tuple[str, str]]:
             rule_lines.append(line)
     commit()
     return result
+
+
+def restore_breaks(original: str, revised: str) -> str | None:
+    """줄바꿈 표시를 원문의 줄바꿈과 공백으로 되돌린다. 개수가 다르면 None."""
+    breaks = BREAK_RE.findall(original)
+    if not breaks:
+        return revised
+    pieces = BREAK_RE.split(revised)
+    if len(pieces) != len(breaks) + 1:
+        return None
+    return pieces[0] + "".join(gap + piece for gap, piece in zip(breaks, pieces[1:]))
 
 
 def levenshtein(left: str, right: str) -> int:
@@ -146,7 +159,14 @@ def main(argv: list[str] | None = None) -> int:
         index = int(item["idx"])
         original = str(item["core"])
         revision, _rule = revisions[index]
-        revised = revision or original
+        revised = restore_breaks(original, revision or original)
+        if revised is None:
+            print(
+                f"error: 세그먼트 {index}의 줄바꿈 표시({BREAK_MARK}) 수가 원문과 다릅니다. "
+                "결과 파일을 쓰지 않습니다.",
+                file=sys.stderr,
+            )
+            return 2
         parts.append(str(item["prefix"]) + revised + str(item["suffix"]))
         total_chars += len(original)
         total_distance += levenshtein(original, revised)

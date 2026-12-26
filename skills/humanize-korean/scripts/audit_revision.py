@@ -35,7 +35,14 @@ class ProtectedPattern:
 
 
 PATTERNS = (
-    ProtectedPattern("fenced_code", re.compile(r"```.*?```|~~~.*?~~~", re.DOTALL)),
+    ProtectedPattern(
+        "fenced_code",
+        re.compile(
+            r"^[ \t]*(?:(?P<tick>`{3,})[^`\n]*|(?P<tilde>~{3,})[^\n]*)\n"
+            r"(?:.*?^[ \t]*(?:(?P=tick)`*|(?P=tilde)~*)[ \t]*$|.*\Z)",
+            re.DOTALL | re.MULTILINE,
+        ),
+    ),
     ProtectedPattern("inline_code", re.compile(r"`[^`\n]+`")),
     ProtectedPattern("blockquote", re.compile(r"(?:^>[^\n]*(?:\n|$))+", re.MULTILINE)),
     ProtectedPattern("markdown_target", re.compile(r"(?<=\]\()[^)\s]+(?=\))")),
@@ -77,7 +84,7 @@ PATTERNS = (
         re.compile(
             r"(?<![0-9A-Za-z_.])(?:₩|\$|€|£)?[+-]?\d[\d,]*(?:\.\d+)?"
             r"(?:\s?(?:%|퍼센트|원|달러|유로|명|개|건|회|배|점|년|월|일|시|분|초|"
-            r"kg|g|mg|km|m|cm|mm|GB|MB|KB|TB|Hz|px))?(?![0-9A-Za-z_.])",
+            r"kg|g|mg|km|m|cm|mm|GB|MB|KB|TB|Hz|px))?(?![0-9A-Za-z_]|\.[0-9A-Za-z_])",
             re.IGNORECASE,
         ),
     ),
