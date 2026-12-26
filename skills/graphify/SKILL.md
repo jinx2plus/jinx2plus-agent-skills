@@ -295,13 +295,27 @@ Continue after every expected chunk file has been verified in B2. If all inputs 
 
 **Step B3.5 - Verify each reported file was actually read to its end**
 
-A subagent that only read the first Read call's worth of a long file still writes a well-formed chunk, so "chunk file exists and parses" is not evidence of coverage. Compare each file's self-reported `coverage` against its real length:
+A subagent that only read the first Read call's worth of a long file still writes a well-formed chunk, so "chunk file exists and parses" is not evidence of coverage. Compare each file's self-reported `coverage` against its real length, in the unit the extraction prompt asks for: pages for a PDF, lines for text. Images have no length to compare, and a PDF's pages can only be counted when `pypdf` is installed:
 
 ```bash
 $(cat graphify-out/.graphify_python) -c "
 import json, glob
 from pathlib import Path
 from graphify.cache import drop_unreported_chunk_sources
+from graphify.detect import IMAGE_EXTENSIONS
+
+def real_length(p):
+    # Returns (length, unit); length is None when it cannot be compared.
+    ext = p.suffix.lower()
+    if ext in IMAGE_EXTENSIONS:
+        return None, 'images'
+    if ext == '.pdf':
+        try:
+            from pypdf import PdfReader
+            return len(PdfReader(str(p)).pages), 'pages'
+        except Exception:
+            return None, 'pages'
+    return sum(1 for _ in p.open(encoding='utf-8', errors='replace')), 'lines'
 
 INPUT_PATH = Path('graphify-out/.graphify_root').read_text(encoding=\"utf-8-sig\").strip()
 covered = {}
@@ -310,31 +324,35 @@ for c in sorted(glob.glob('graphify-out/.graphify_chunk_*.json')):
     for src, n in (d.get('coverage') or {}).items():
         covered[src] = max(covered.get(src, 0), int(n))
 
-partial = []
+partial, unchecked = [], []
 for src, n in sorted(covered.items()):
     p = Path(src)
     if not p.is_absolute():
         p = Path(INPUT_PATH) / src
     if not p.is_file():
         continue
-    total = sum(1 for _ in p.open(encoding='utf-8', errors='replace'))
+    total, unit = real_length(p)
     if total and n < total:
-        partial.append((src, n, total))
+        partial.append((src, n, total, unit))
+    elif total is None and unit == 'pages' and n:
+        unchecked.append(src)
 
 unread, dropped = drop_unreported_chunk_sources(Path('graphify-out'), Path(INPUT_PATH))
-Path('graphify-out/.graphify_partial.txt').write_text('\n'.join(dict.fromkeys([s for s, _, _ in partial] + unread)), encoding=\"utf-8\")
+Path('graphify-out/.graphify_partial.txt').write_text('\n'.join(dict.fromkeys([row[0] for row in partial] + unread)), encoding=\"utf-8\")
 if unread:
     print(f'WARNING: {len(unread)} file(s) reported no coverage, so they were never read. Dropped {dropped} item(s) guessed for them; retried on the next --update:', *unread, sep='\n  ')
 if partial:
     print(f'WARNING: {len(partial)} file(s) were only partly read. They are cached as partial and retried on the next --update:')
-    for src, n, total in partial:
-        print(f'  {src}: read {n} of {total} lines')
-elif not unread:
-    print('Coverage OK - every file a subagent reported was read to its last line')
+    for src, n, total, unit in partial:
+        print(f'  {src}: read {n} of {total} {unit}')
+if unchecked:
+    print(f'NOTE: could not count the pages of {len(unchecked)} PDF(s) (pypdf missing or file unreadable); trusting the reported page count:', *unchecked, sep='\n  ')
+if not partial and not unread:
+    print('Coverage OK - no file a subagent reported came up short')
 "
 ```
 
-Tell the user which files came up short and what was lost (the line counts are printed above). The nodes already extracted for those files are kept - they are still true - but the file is cached as partial and left unstamped in the manifest below, so the next `--update` re-dispatches it and replace-on-re-extract swaps the partial node set for a complete one. This is the same mechanism the library path uses for a truncated LLM response (#933, #1950), so both paths now recover instead of silently keeping a half-read file forever. A dispatched file with no coverage entry, or 0, was never opened, so whatever its chunk holds for it was guessed from its name: those items are dropped and the file is flagged the same way (#2225).
+Tell the user which files came up short and what was lost (the line or page counts are printed above). The nodes already extracted for those files are kept - they are still true - but the file is cached as partial and left unstamped in the manifest below, so the next `--update` re-dispatches it and replace-on-re-extract swaps the partial node set for a complete one. This is the same mechanism the library path uses for a truncated LLM response (#933, #1950), so both paths now recover instead of silently keeping a half-read file forever. A dispatched file with no coverage entry, or 0, was never opened, so whatever its chunk holds for it was guessed from its name: those items are dropped and the file is flagged the same way (#2225).
 
 Merge all chunk files into `.graphify_semantic_new.json`. **After each Agent call completes, read the real token counts from the Agent tool result's `usage` field and write them back into the chunk JSON before merging** — the chunk JSON itself always has placeholder zeros. Then run:
 ```bash
