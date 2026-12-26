@@ -1,5 +1,19 @@
 # jinx2plus-agent-skills
 
+[한국어](#korean) · [English](#english)
+
+<a id="korean"></a>
+## 프로젝트 소개
+
+코딩 에이전트에서 재사용할 수 있는 개인 `SKILL.md` 모음입니다. 공간데이터 처리, HWP/HWPX 및 PDF 작업, 코드 그래프 탐색, Gajae Code 모델 프로필을 포함합니다.
+
+<a id="english"></a>
+## Project Overview
+
+A personal collection of reusable `SKILL.md` files for coding agents. It covers geospatial data processing, HWP/HWPX and PDF workflows, code graph navigation, and Gajae Code model profiles.
+
+---
+
 Portable personal `SKILL.md` collection for Codex, Chatgpt, Gemini, Github Copilot on T3code.
 
 ## Included skills
