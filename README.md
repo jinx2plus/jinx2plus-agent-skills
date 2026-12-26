@@ -34,6 +34,12 @@ Portable personal `SKILL.md` collection for Codex, Chatgpt, Gemini, Github Copil
 | `t3-orchestration` | T3 Code에서 여러 공급자 모델을 병렬로 위임하고 교차 검토 |
 | `token-budget` | 큰 로그, 검색 결과, 긴 인수인계에서 모델 입력을 줄이는 방법 |
 | `caveman` | 사실은 그대로 두고 답변을 짧게 쓰는 응답 방식. `t3-orchestration`과 `token-budget`이 기본으로 사용 |
+| `ponytail` | 필요한 만큼만 고치는 최소 변경 코딩 모드 (`lite`, `full`, `ultra`) |
+| `ponytail-review` | 변경분의 버그, 보안, 부하, 테스트, 군더더기 검토 |
+| `ponytail-audit` | 저장소 전체를 같은 기준으로 점검 |
+| `ponytail-debt` | `shortcut:` 주석으로 미뤄 둔 작업 목록 정리 |
+| `ponytail-gain` | ponytail 벤치마크의 절감 수치 표시 |
+| `ponytail-help` | ponytail 단계와 명령 안내 |
 | `humanize-korean` | 의미와 사실을 보존하는 한국어 교정·교열·윤문 (작업표 스크립트 포함) |
 | `humanize-scan` | 한국어 글의 AI 문체 신호를 실측 상위 6개 항목으로 빠르게 점검 |
 
@@ -41,7 +47,7 @@ Portable personal `SKILL.md` collection for Codex, Chatgpt, Gemini, Github Copil
 
 Some skills refer to other skills that are not vendored here. Install them from their own sources if you need those steps: `prism` (logic review in `ksafer-manual`) and `omo:remove-ai-slops`. If one is not installed, the agent should skip that step and say so.
 
-`humanize-korean` includes rules adapted from [im-ai-copyeditor](https://github.com/Turtle-Hwan/im-ai-copyeditor) (MIT). `caveman` is an unmodified copy of the `SKILL.md` from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (Apache-2.0); its `ultracave` and `megacave` sibling skills are not included. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+`humanize-korean` includes rules adapted from [im-ai-copyeditor](https://github.com/Turtle-Hwan/im-ai-copyeditor) (MIT). `caveman` is an unmodified copy of the `SKILL.md` from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (Apache-2.0); its `ultracave` and `megacave` sibling skills are not included. The six `ponytail` skills are unmodified copies from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (MIT); its Claude Code band and automatic activation need the upstream plugin. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Install
 

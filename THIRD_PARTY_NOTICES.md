@@ -40,3 +40,12 @@ SOFTWARE.
 - Revision checked: 95227c7c981aa64e97c2398cb3d704e2612fe4b7 (2026-12-26)
 - Copyright 2026 Julius Brussee
 - License: Apache-2.0, full text in [skills/caveman/LICENSE](skills/caveman/LICENSE)
+
+## ponytail
+
+`skills/ponytail`, `skills/ponytail-audit`, `skills/ponytail-debt`, `skills/ponytail-gain`, `skills/ponytail-help` and `skills/ponytail-review` contain unmodified `SKILL.md` copies from ponytail.
+
+- Source: https://github.com/DietrichGebert/ponytail
+- Revision: 14f133a35df6c6e629faaec19135c0aa79d05665
+- Copyright (c) 2026 DietrichGebert
+- License: MIT, full text in [skills/ponytail/LICENSE](skills/ponytail/LICENSE)
